@@ -1,11 +1,11 @@
 const form = document.getElementById("noteForm");
 const notesList = document.getElementById("notesList");
 
-const API_URL = "https://notes-app-backend-apo7.onrender.com"; // use deployed backend URL when ready
+const API_URL = "https://notes-app-backend-apo7.onrender.com/notes"; // ✅ add /notes
 
 // Load all notes
 async function loadNotes() {
-  const res = await fetch(API_URL);
+  const res = await fetch(API_URL); // ✅ now points to /notes
   const notes = await res.json();
   notesList.innerHTML = "";
 
@@ -31,7 +31,7 @@ async function loadNotes() {
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
     delBtn.onclick = async () => {
-      await fetch(`${API_URL}/${note._id}`, { method: "DELETE" });
+      await fetch(`${API_URL}/${note._id}`, { method: "DELETE" }); // ✅ /notes/:id
       loadNotes();
     };
 
@@ -46,7 +46,7 @@ form.addEventListener("submit", async e => {
   const title = document.getElementById("title").value;
   const content = document.getElementById("content").value;
 
-  await fetch(API_URL, {
+  await fetch(API_URL, {  // ✅ /notes
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title, content })
@@ -58,3 +58,4 @@ form.addEventListener("submit", async e => {
 
 // Initial load
 loadNotes();
+

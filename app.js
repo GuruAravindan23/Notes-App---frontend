@@ -1,7 +1,7 @@
 const form = document.getElementById("noteForm");
 const notesList = document.getElementById("notesList");
 
-const API_URL = "http://localhost:5000/notes"; // use deployed backend URL when ready
+const API_URL = "https://notes-app-backend-apo7.onrender.com"; // use deployed backend URL when ready
 
 // Load all notes
 async function loadNotes() {
